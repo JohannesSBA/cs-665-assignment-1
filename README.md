@@ -7,28 +7,47 @@
 | Assignment # | Assignment 1               |
 
 # Assignment Overview
-Please add a paragraph or two overviewing the objectives of the assignment.
+
+The objective of this assignment is to design and implement a system that dispenses different beverages using 
+object-oriented design principles. The system has to support multiple beverages and handle the brewing process. A "customer"
+can customize their drinks with condiments including sugar and milk with a maximum of three each. 
+
+The system has a key goal of being somewhat future proof. It needs to be flexible and should support future enhancements.
+Things like adding new beverage types, pricing without extensive changes to the code. Unit tests are used to verify 
+behavior and there is no GUI and everything needs to happend in the command-line.
 
 # GitHub Repository Link:
 https://github.com/JohannesSBA/cs-665-assignment-1
 
-# Implementation Description 
+# Implementation Description
 
-
-For each assignment, please answer the following:
-
-- Explain the level of flexibility in your implementation, including how new object types can
-be easily added or removed in the future.
-- Discuss the simplicity and understandability of your implementation, ensuring that it is
-easy for others to read and maintain.
+- Flexibility
+  - This design is open for extension and closed for modification. Adding a new beverage 
+    requires creating a new class that implements Beverage extending BaseBeverage and adding a corresponding value to 
+    BeverageType. Only the CoffeeMachine needs a small update to map the new enum value to the new class. 
+    The VendingMachine logic does not change, because it relies only on the Beverage interface and the factory. 
+- Simplicity and Understandability
+  - The implementation has each class a single single clear responsibility
+    - Vending machine handles drink prep
+    - CoffeeMachine creates the object
+    - Beverage define the beverage and shared content
+    - Order represents a request
+    - Brew shows the final output
+    - Condiment type contains condiment and pricing
 - Describe how you have avoided duplicated code and why it is important.
+  - Shared beverage fields are only implement once
+    - so no repeated getters and setters
+    - limit is handled in one place
+    - price computation and drink desription aren't happened at ech level
 - If applicable, mention any design patterns you have used and explain why they were
 chosen.
+  - NA
 
+  
 
 # Maven Commands
 
-We'll use Apache Maven to compile and run this project. You'll need to install Apache Maven (https://maven.apache.org/) on your system. 
+We'll use Apache Maven to compile and run this project. You'll need to install Apache Maven (**https://maven.apache.org/**) on your system. 
 
 Apache Maven is a build automation tool and a project management tool for Java-based projects. Maven provides a standardized way to build, package, and deploy Java applications.
 
