@@ -16,6 +16,10 @@ The system has a key goal of being somewhat future proof. It needs to be flexibl
 Things like adding new beverage types, pricing without extensive changes to the code. Unit tests are used to verify 
 behavior and there is no GUI and everything needs to happend in the command-line.
 
+# UML Diagram
+
+![assignment1.drawio.png](assignment1.drawio.png)
+
 # GitHub Repository Link:
 https://github.com/JohannesSBA/cs-665-assignment-1
 
